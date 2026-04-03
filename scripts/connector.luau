@@ -225,6 +225,10 @@ local WebSocketBridge = setmetatable({}, {__index = BaseBridge}); do
  self.Callbacks = {}
  self.ClientId = nil
 
+ print("[Destroy] ✅ MCP Server connected successfully!")
+ print("[Destroy] 📡 Bridge URL: " .. BridgeURL)
+ print("[Destroy] 🎮 Waiting for commands...")
+
  --// Send registration \\--
  self.WebSocket:Send(HttpService:JSONEncode(GetRegistrationInfo()))
 
@@ -390,10 +394,11 @@ local function CreateBridge()
  return WebSocketBridge.new()
  end)
  
- if success then
- return bridge
+if success then
+  return bridge
  else
- warn("WebSocket bridge failed to initialize, falling back to HTTP polling: " .. tostring(bridge))
+  warn("[Destroy] ❌ WebSocket failed: " .. tostring(bridge))
+  warn("[Destroy] Falling back to HTTP polling...")
  end
  end
 
@@ -1365,7 +1370,8 @@ while true do
  }
  end)
 
- Bridge:WaitForDisconnect()
+Bridge:WaitForDisconnect()
+ print("[Destroy] 🔌 Connection closed. Waiting for reconnect...")
  
  task.wait(1)
 end
