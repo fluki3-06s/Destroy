@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+dist/
+
+# External repos (already bundled in libs/ and assets/)
+External/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
